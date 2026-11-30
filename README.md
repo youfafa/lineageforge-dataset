@@ -1,140 +1,132 @@
 # LineageForge Dataset
 
-> Smart contract vulnerabilities derived from real-world attacks, with protected and vulnerable contracts, executable PoCs, execution environments, and de-labeled model inputs.
+> Smart contract vulnerability pairs derived from real-world attacks, with directly usable protected (`S1`) and vulnerable (`S2`) contracts, executable Foundry PoCs, and self-contained execution environments.
 
-[Overview](#overview) · [Downloads](#downloads) · [Getting started](#getting-started) · [De-labeled model inputs](#de-labeled-model-inputs) · [Token usage and cost](#token-usage-and-cost) · [Incident references](#incident-references) · [Dataset card](DATASET_CARD.md) · [Catalog](catalog.json)
+[Overview](#overview) · [Downloads](#downloads) · [Archive layout](#archive-layout) · [Getting started](#getting-started) · [Incident references](#incident-references) · [Citation](#citation) · [Paper (arXiv:2611.37105)](https://arxiv.org/abs/2611.37105) · [Dataset card](DATASET_CARD.md) · [Catalog](catalog.json)
 
-| Dataset records | Quality breakdown (Strong / Acceptable / Weak) | Incident-derived lineages | Recorded passing PoC executions |
-| :---: | :---: | :---: | :---: |
-| **1,043** | **901 / 84 / 58** | **7** | **2,086** |
+| Scope | Dataset records | Quality breakdown (Strong / Acceptable / Weak) | Independent split groups | Lineages | Passing PoC executions |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Publicly released now** | **495** | **456 / 30 / 9** | **393** | **5** | **990** |
+| **Full constructed dataset** | **994** | **907 / 60 / 27** | **689** | **8** | **1,988** |
 
-**We will continue to update this dataset.**
+**Release policy:** Our full LineageForge dataset currently comprises **994 verified records** across **8** real-world incident-derived lineages (3 Strong-50 lineages and 5 Strong-150 lineages). At this stage, we publicly release **5 lineages**—all three Strong-50 lineages (**GPU**, **MURE**, and **SorStaking**) together with two Strong-150 lineages (**Legendary** and **ODOS**), totaling **495 verified records** (**456 Strong**, **30 Acceptable**, **9 Weak**). The remaining three Strong-150 lineages (**BCBC**, **ByToken**, and **Carol**, totaling **499 records**) will be released in full upon paper acceptance.
 
 ## Overview
 
-LineageForge is a framework for constructing verifiable smart contract vulnerability datasets at scale from vulnerabilities observed in real-world attacks. This release provides **1,043 dataset records** (**901 Strong**, **84 Acceptable**, and **58 Weak**) organized into seven lineages, each derived from a selected real-world incident.
+LineageForge is a framework for constructing verifiable smart contract vulnerability datasets at scale from vulnerabilities observed in real-world attacks, introduced in our preprint [*LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale*](https://arxiv.org/abs/2611.37105) (arXiv:2611.37105). Every released record provides a single unified representation that can be used directly for both **model training/evaluation** and **Foundry PoC execution**.
 
-Each dataset record contains a **protected contract S1**, its corresponding **vulnerable contract S2**, executable **proof-of-concept (PoC) attacks**, and the execution environment. S2 is derived from S1 through targeted code changes. The corresponding PoCs execute equivalent attacker actions under relevant preconditions to check whether the intended exploit succeeds in S2 and is blocked in S1.
+Each dataset record contains a **protected contract S1**, its corresponding **vulnerable contract S2**, executable **proof-of-concept (PoC) attacks**, and the execution environment. S2 is derived from S1 through targeted code changes, and the target contract sources in `s1/` and `s2/` are byte-identical to those executed in `poc/s1/` and `poc/s2/`. The corresponding PoCs execute equivalent attacker actions under relevant preconditions to verify that the intended exploit succeeds in S2 and is blocked in S1.
 
 | Contract | Role | Intended attack outcome |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | **S1 — Protected contract** | Provides protection against the selected vulnerability | The intended exploit is blocked |
-| **S2 — Vulnerable contract** | Is derived from S1 through targeted code changes | The intended exploit succeeds |
+| **S2 — Vulnerable contract** | Derived from S1 through targeted code changes | The intended exploit succeeds |
 
 ### How the records are constructed
 
-1. **Prepare the lineage specification.** Incident evidence, local reference contracts, and their PoCs guide the requirements for discovery, permitted code changes, and expected attack outcomes.
-2. **Discover compatible contracts.** Incident-Guided Discovery (IGD) identifies source-verified contracts with the required business logic and collects source evidence to guide construction.
-3. **Construct and validate the contracts.** Evidence-Grounded Contract Construction (EGCC) guides large language models to construct S1 and S2, adapt their PoCs, and check the contracts and attack outcomes through compilation, execution, and source and PoC review.
-
-The paper reports **797 accepted dataset records** from the initial construction campaign (**767** in the initial standardized release). Following the **2026-11-16 to 2026-11-17** expansion and standardization campaign (resolving **27** multi-batch historical records across 16 BCBC and 11 GPU cases, expanding **BCBC** by 125 records to 150 Strong and **ByToken** by 113 records to 151 Strong, and replacing the initial **SorStaking** batch with a clean 67-record Strong-50 rerun containing 51 Strong), the complete release contains **1,043 records**, indexed in [catalog.json](catalog.json).
+1. **Prepare the lineage specification.** Incident evidence, local reference contracts, and their PoCs specify the discovery requirements, permitted code changes, and expected attack outcomes.
+2. **Discover compatible contracts.** Incident-Guided Discovery identifies source-verified contracts with the required business logic and collects compiler-backed source evidence to guide construction.
+3. **Construct and validate the contracts.** Evidence-Grounded Contract Construction constructs S1 and S2, adapts their PoCs, and validates both sides through compilation, paired Foundry execution, and independent source and PoC review.
 
 ## Downloads
 
-Each ZIP archive contains one lineage, including both its executable case packages and its de-labeled `masked_inputs/` view. Download the archives you need together with [catalog.json](catalog.json), then extract them beside the catalog while retaining the directory structure.
+Each ZIP archive contains one complete lineage with its directly usable `s1/` and `s2/` contract sources, executable `poc/s1/` and `poc/s2/` Foundry projects, and record metadata. Download the public archives you need together with [catalog.json](catalog.json), then extract them beside the catalog while retaining the directory structure.
 
-| Lineage | Selected vulnerability | Strong | Acceptable | Weak | Records | Size | Archive |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| BCBC | Missing authorization for token minting or reward operations | 150 | 23 | 8 | **181** | 4.72 MiB | [BCBC.zip](BCBC.zip) |
-| ByToken | Unauthorized token burning or reserve maintenance | 151 | 4 | 10 | **165** | 5.63 MiB | [ByToken.zip](ByToken.zip) |
-| GPU | Balance inflation through self-transfer | 50 | 0 | 0 | **50** | 0.84 MiB | [GPU.zip](GPU.zip) |
-| Legendary | Signature bypass through zero-address recovery | 151 | 17 | 15 | **183** | 11.49 MiB | [Legendary.zip](Legendary.zip) |
-| MURE | Signature validation with an attacker-selected signer | 50 | 1 | 2 | **53** | 5.53 MiB | [MURE.zip](MURE.zip) |
-| ODOS | Side-effecting calls during signature validation | 298 | 30 | 16 | **344** | 30.25 MiB | [ODOS.zip](ODOS.zip) |
-| SorStaking | Repeated withdrawal of rewards that remain claimable | 51 | 9 | 7 | **67** | 4.82 MiB | [SorStaking.zip](SorStaking.zip) |
-| **Total** | **7 lineages** | **901** | **84** | **58** | **1,043** | **63.28 MiB** | |
+| Lineage | Tier | Selected vulnerability | Strong | Acceptable | Weak | Records | Split groups | Release status | Size | Archive |
+| :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | :--- | ---: | :--- |
+| **GPU** | Strong-50 | Balance inflation through self-transfer | 50 | 0 | 0 | **50** | 35 | Public | 0.68 MiB | [GPU.zip](GPU.zip) |
+| **Legendary** | Strong-150 | Signature bypass through zero-address recovery | 154 | 10 | 0 | **164** | 128 | Public | 6.46 MiB | [Legendary.zip](Legendary.zip) |
+| **MURE** | Strong-50 | Signature validation with an attacker-selected signer | 50 | 1 | 2 | **53** | 45 | Public | 4.68 MiB | [MURE.zip](MURE.zip) |
+| **ODOS** | Strong-150 | Side-effecting calls during signature validation | 151 | 10 | 0 | **161** | 133 | Public | 9.94 MiB | [ODOS.zip](ODOS.zip) |
+| **SorStaking** | Strong-50 | Repeated withdrawal of rewards that remain claimable | 51 | 9 | 7 | **67** | 52 | Public | 4.00 MiB | [SorStaking.zip](SorStaking.zip) |
+| *Public subtotal* | *5 lineages* | *3 Strong-50 + 2 Strong-150* | **456** | **30** | **9** | **495** | **393** | *Available now* | **25.76 MiB** | |
+| **BCBC** | Strong-150 | Missing authorization for token minting or reward operations | 150 | 23 | 8 | **181** | 57 | Upon acceptance | — | *Pending paper acceptance* |
+| **ByToken** | Strong-150 | Unauthorized token burning or reserve maintenance | 151 | 4 | 10 | **165** | 107 | Upon acceptance | — | *Pending paper acceptance* |
+| **Carol** | Strong-150 | Reserve read after external callback during settlement | 150 | 3 | 0 | **153** | 132 | Upon acceptance | — | *Pending paper acceptance* |
+| **Full dataset total** | **8 lineages** | **3 Strong-50 + 5 Strong-150** | **907** | **60** | **27** | **994** | **689** | *5 public / 3 held* | | |
 
-### Inside an archive
+## Archive layout
 
-The `path` field in [catalog.json](catalog.json) locates each record after extraction. Archive directories use the full lineage identifiers rather than the short names in the download table:
+The `path` field in [catalog.json](catalog.json) locates each record after extraction. Archive directories use the full lineage identifiers rather than the short names in the table above:
 
-- `BCBC` → `bsc_bcbc_setreward_reward_authority`
-- `ByToken` → `bytoken_public_triggerautoburn_pool_reserve_shift`
-- `GPU` → `gpu_self_transfer_balance_inflation`
-- `Legendary` → `legendarymoneymonnft_ecrecover_zero_signature_bypass`
-- `MURE` → `muredistribution_erc1271_arbitrary_signer_bypass`
-- `ODOS` → `odos_isvalidsigimpl_erc6492_side_effect_call`
-- `SorStaking` → `sorstaking_withdraw_reward_not_consumed`
+- `GPU` → `gpu_self_transfer_balance_inflation` *(public)*
+- `Legendary` → `legendarymoneymonnft_ecrecover_zero_signature_bypass` *(public)*
+- `MURE` → `muredistribution_erc1271_arbitrary_signer_bypass` *(public)*
+- `ODOS` → `odos_isvalidsigimpl_erc6492_side_effect_call` *(public)*
+- `SorStaking` → `sorstaking_withdraw_reward_not_consumed` *(public)*
+- `BCBC` → `bsc_bcbc_setreward_reward_authority` *(upon paper acceptance)*
+- `ByToken` → `bytoken_public_triggerautoburn_pool_reserve_shift` *(upon paper acceptance)*
+- `Carol` → `carolprotocol_sell_accounting_lag` *(upon paper acceptance)*
 
 ```text
-<lineage>/
-├── <historical_quality>/<case_id>/
-│   ├── s1/                    Protected contract source files
-│   ├── s2/                    Vulnerable contract source files
-│   ├── poc/
-│   │   ├── s1/                Protected-side PoC project and execution records
-│   │   └── s2/                Vulnerable-side PoC project and execution records
-│   ├── components.json        Rewritten components and original S0 snapshots
-│   ├── manifest.json          File digests, test paths, and execution configuration
-│   └── cleaning_report.json   Source preprocessing records
-└── masked_inputs/             De-labeled target contracts for detection and training
-    ├── <historical_quality>/<case_id>/{s1,s2}/...
-    ├── manifest.json          File mapping, target labels, and replacement records
-    └── README.md              Lineage-specific masking summary
+<lineage_identifier>/
+└── <historical_quality>/<case_id>/
+    ├── s1/                    Protected contract source files (ready for training and evaluation)
+    ├── s2/                    Vulnerable contract source files (ready for training and evaluation)
+    ├── poc/
+    │   ├── s1/                Protected-side Foundry PoC project and execution records
+    │   └── s2/                Vulnerable-side Foundry PoC project and execution records
+    ├── components.json        Rewritten component spans and original S0 snapshots
+    ├── manifest.json          File SHA-256 digests, test paths, and execution configuration
+    └── cleaning_report.json   Source preprocessing metadata
 ```
 
-**S0** denotes the source contract used for construction. The `components.json` file stores original source component snapshots alongside the corresponding code in S1 and S2. The [dataset card](DATASET_CARD.md) describes source preprocessing, de-labeling rules, and execution records.
+**S0** denotes the original source contract used for construction. The `components.json` file stores original source component snapshots alongside the corresponding code in `s1/` and `s2/`. The [dataset card](DATASET_CARD.md) documents source formatting, archive checksums, execution records, and splitting metadata.
 
 ## Getting started
 
-1. **Select a record.** Use `lineage`, `case_id`, and `path` in [catalog.json](catalog.json) to locate a case in an extracted archive.
+1. **Select a record.** Use `lineage`, `case_id`, and `path` in [catalog.json](catalog.json) to locate a case in an extracted archive. For model training and evaluation, split train/validation/test sets by `split_group_id` to prevent near-duplicate contract leakage across splits, and feed `s1/` (label `0`, protected) and `s2/` (label `1`, vulnerable) directly.
 2. **Inspect the contracts.** Compare `s1/` and `s2/`, using `components.json` to inspect the rewritten components and their original S0 snapshots.
-3. **Prepare the execution environment.** Install Foundry with the Forge version recorded in the case's `manifest.json`. Retain the PoC project's configuration and dependencies.
+3. **Prepare the execution environment.** Install Foundry with the Forge version recorded in the case's `manifest.json` (`forge 1.5.1-stable`). Retain the PoC project's configuration and dependencies.
 4. **Run both PoCs.** Enter `poc/s1/` and run the command stored in its `result.json` or on the first line of `forge.log`. Repeat with the command recorded in `poc/s2/`.
 
-For example, run the following command from each PoC directory of the BCBC record `c_0015dd5ee1ea`:
+For example, run the following command from `poc/s1/` and `poc/s2/` of the Legendary record `c_010e469512a8`:
 
 ```sh
-forge test --root . --match-path test/PocOracle.t.sol -vvvv
+forge test --root . --match-path __lfa_test/MigrationHarness.t.sol -vvvv
 ```
 
 **Both test runs are expected to pass.** The S2 test checks that the exploit succeeds, and the S1 test checks that it is blocked. The assertions and traces in `forge.log` show the behavior checked by each PoC.
 
 ### Execution records and quality labels
 
-The archive includes **2,086 recorded passing PoC executions** (`2,639` passed test assertions, zero skipped or failed tests) across all **1,043** dataset records. Standardization under `comments_only_v2` regenerated **1,116** executions across **558** packages and retained **970** existing execution records from **485** byte-identical packages.
+The **5 publicly released lineages** include **990 freshly executed passing Foundry PoC runs** (`1,787` passed test assertions, zero skipped or failed tests) across all **495** public records (**1,988** passing PoC runs and `3,565` passed assertions across the full 8-lineage dataset of **994** records).
 
-The catalog records historical pipeline quality labels for **901 Strong**, **84 Acceptable**, and **58 Weak** records, corresponding to the directory names `strong_replay`, `acceptable_replay`, and `weak_replay`. Prior audit annotations for seven records are stored separately in `prior_audit_flag`.
-
-## De-labeled model inputs
-
-Every lineage archive provides a unified model-input view at `<lineage>/masked_inputs/` covering all **1,043** contract pairs (**2,086** target Solidity files) under the `rewrite_diagnostics_v2` policy:
-
-1. **Component-scoped diagnostic masking.** Within verified rewritten components (`components.json`), any static string literal argument to a bare `require(cond, "...")` or `revert("...")` statement absent from the original S0 component snapshot is replaced with `"STR"` (**1,130** replacements across **893** files). Original S0 protocol strings, EIP-712 domain constants, selectors, and non-diagnostic literals remain untouched.
-2. **Comment-erasure whitespace normalization.** Trailing spaces left by fixed-width comment blanking are stripped and consecutive blank lines are capped at one (**2,038** of **2,086** files normalized), with token-level verification that every Solidity code token remains identical.
-
-Use `<lineage>/masked_inputs/` as model inputs for vulnerability detection evaluation and fine-tuning, and use the original `<lineage>/<historical_quality>/<case_id>/` projects for compilation and PoC execution. Each lineage's `masked_inputs/manifest.json` maps every masked file to its original source file and records `target_label` (`0` for protected `S1`, `1` for vulnerable `S2`). The paper's ODOS training experiment uses **298 dataset records** from a separately frozen pool under the diagnostic-masking policy.
-
-## Token usage and cost
-
-The initial construction campaign primarily used **DeepSeek V4 Flash 0423 (April version)**, with additional DeepSeek V4 Pro calls. The **2026-11-16–17** expansion runs (BCBC Strong-150, ByToken Strong-150, and SorStaking Strong-50) used **DeepSeek (`deepseek-v4-flash`)**, with token and request counts aggregated from retained completed API traces and API cost reported from daily billing.
-
-| Metric | Initial campaign | Expansion (2026-11-16–17) | Cumulative total |
-| --- | ---: | ---: | ---: |
-| Tokens | 380,471,095 | 43,768,290 | **424,239,385** |
-| API requests | 19,465 | 2,356 | **21,821** |
-| Reported API cost | ¥239.82 CNY | ¥64.73 CNY | **¥304.55 CNY** |
-
-Expansion breakdown:
-- **By lineage (retained completed API traces)**: BCBC Strong-150 (`14,368,896` tokens, `942` requests), ByToken Strong-150 (`16,421,506` tokens, `838` requests), and SorStaking Strong-50 (`12,977,888` tokens, `576` requests).
-- **By billing date**: `2026-11-16` (**¥26.05 CNY**) and `2026-11-17` (**¥38.68 CNY**), totaling **¥64.73 CNY**.
-
-We will update these usage and cost figures alongside future dataset updates.
+The catalog records pipeline quality tiers corresponding to the directory names `strong_replay`, `acceptable_replay`, and `weak_replay` (**456 Strong**, **30 Acceptable**, and **9 Weak** in the 5 public lineages; **907 Strong**, **60 Acceptable**, and **27 Weak** across all 8 lineages). Any prior audit annotation is stored separately in `prior_audit_flag` (`1` record in the 5 public lineages).
 
 ## Incident references
 
-The following incidents provide the vulnerability sources for the seven lineages. Each row links to the verified incident contract and the attack transaction referenced in the paper.
+The following real-world incidents provide the vulnerability sources for all eight lineages. Each row links to the verified incident contract and the attack transaction.
 
-| Lineage | Chain | Incident entry | Incident contract | Attack evidence |
-| --- | --- | --- | --- | --- |
-| BCBC | BSC | `setReward` | [Contract source](https://bscscan.com/address/0xbCbCb0e7E28414e084c4a40C1cCC30B75629a7DE#code) | [Attack transaction](https://app.blocksec.com/explorer/tx/bsc/0xe15d6f7fa891c2626819209edf2d5ded6948310eaada067b400062aa022ce718) |
-| ByToken | BSC | `triggerAutoBurn` | [Contract source](https://bscscan.com/address/0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca#code) | [Attack transaction](https://bscscan.com/tx/0xe31c681eee764fb94b1b6bda3bbb0e4f25acb129c19040b9f58ad30541980979) |
-| GPU | BSC | `transfer` | [Contract source](https://bscscan.com/address/0xf51CBf9F8E089Ca48e454EB79731037a405972ce#code) | [Attack transaction](https://app.blocksec.com/explorer/tx/bsc/0x2c0ada695a507d7a03f4f308f545c7db4847b2b2c82de79e702d655d8c95dadb) |
-| Legendary | BSC | `cliamRewred` | [Contract source](https://bscscan.com/address/0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6#code) | [Attack transaction](https://bscscan.com/tx/0x15c835c070672948b3487d35254bce96831bec9f5212f78b04e683fed74bf4a2) |
-| MURE | Ethereum | `distribute` | [Contract source](https://etherscan.io/address/0x365083717eFB17F3895290BA38f20F568C7A4D8a#code) | [Attack transaction](https://etherscan.io/tx/0xb83040361a0ec72fa2d06ad69493226518a5f8b5d96c19b400626248f9c5b798) |
-| ODOS | Base | `isValidSigImpl` | [Contract source](https://basescan.org/address/0xB6333E994Fd02a9255E794C177EfBDEB1FE779C7#code) | [Attack transaction](https://basescan.org/tx/0xd10faa5b33ddb501b1dc6430896c966048271f2510ff9ed681dd6d510c5df9f6) |
-| SorStaking | Ethereum | `withdraw` | [Contract source](https://etherscan.io/address/0x5d16b8Ba2a9a4ECA6126635a6FFbF05b52727d50#code) | [Attack transaction](https://app.blocksec.com/explorer/tx/eth/0x6439d63cc57fb68a32ea8ffd8f02496e8abad67292be94904c0b47a4d14ce90d) |
+| Lineage | Release status | Chain | Incident entry | Incident contract | Attack evidence |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **GPU** | Public | BSC | `transfer` | [Contract source](https://bscscan.com/address/0xf51CBf9F8E089Ca48e454EB79731037a405972ce#code) | [Attack transaction](https://app.blocksec.com/explorer/tx/bsc/0x2c0ada695a507d7a03f4f308f545c7db4847b2b2c82de79e702d655d8c95dadb) |
+| **Legendary** | Public | BSC | `cliamRewred` | [Contract source](https://bscscan.com/address/0x92D60629FF5d53a0098B51E9b1D59546D1D8e5B6#code) | [Attack transaction](https://bscscan.com/tx/0x15c835c070672948b3487d35254bce96831bec9f5212f78b04e683fed74bf4a2) |
+| **MURE** | Public | Ethereum | `distribute` | [Contract source](https://etherscan.io/address/0x365083717eFB17F3895290BA38f20F568C7A4D8a#code) | [Attack transaction](https://etherscan.io/tx/0xb83040361a0ec72fa2d06ad69493226518a5f8b5d96c19b400626248f9c5b798) |
+| **ODOS** | Public | Base | `isValidSigImpl` | [Contract source](https://basescan.org/address/0xB6333E994Fd02a9255E794C177EfBDEB1FE779C7#code) | [Attack transaction](https://basescan.org/tx/0xd10faa5b33ddb501b1dc6430896c966048271f2510ff9ed681dd6d510c5df9f6) |
+| **SorStaking** | Public | Ethereum | `withdraw` | [Contract source](https://etherscan.io/address/0x5d16b8Ba2a9a4ECA6126635a6FFbF05b52727d50#code) | [Attack transaction](https://app.blocksec.com/explorer/tx/eth/0x6439d63cc57fb68a32ea8ffd8f02496e8abad67292be94904c0b47a4d14ce90d) |
+| **BCBC** | Upon acceptance | BSC | `setReward` | [Contract source](https://bscscan.com/address/0xbCbCb0e7E28414e084c4a40C1cCC30B75629a7DE#code) | [Attack transaction](https://app.blocksec.com/explorer/tx/bsc/0xe15d6f7fa891c2626819209edf2d5ded6948310eaada067b400062aa022ce718) |
+| **ByToken** | Upon acceptance | BSC | `triggerAutoBurn` | [Contract source](https://bscscan.com/address/0x6f50cffEcd4e00EcF7E442774C08c089450B62Ca#code) | [Attack transaction](https://bscscan.com/tx/0xe31c681eee764fb94b1b6bda3bbb0e4f25acb129c19040b9f58ad30541980979) |
+| **Carol** | Upon acceptance | Base | `sell` | [Contract source](https://basescan.org/address/0x26fe408bbd7a490feb056da8e2d1e007938e5685#code) | [Attack transaction](https://app.blocksec.com/explorer/tx/base/0xd962d397a7f8b3aadce1622e705b9e33b430e86e0d306d6fb8ccbc5957b4185c) |
 
 ## Source and attribution
 
-The source contract corpus comes from [Sourcify](https://docs.sourcify.dev/docs/repository/download-dataset/). LineageForge provides the constructed contracts, their corresponding PoCs, de-labeled model inputs, and dataset organization. Existing copyright and licence notices are retained in the source files. Licence declarations for the target source files are indexed in [catalog.json](catalog.json).
+The source contract corpus comes from [Sourcify](https://docs.sourcify.dev/docs/repository/download-dataset/). LineageForge provides the constructed S1/S2 contracts, their corresponding executable Foundry PoCs, and dataset organization. Existing copyright and licence notices are retained in the source files. Licence declarations for the target source files are indexed in [catalog.json](catalog.json).
+
+## Citation
+
+If you use the LineageForge dataset in your research, please cite our arXiv preprint:
+
+> Yucheng Huang, Jinbo Wen, Jiawen Kang, Tenghui Huang, Ming Li, Chengjun Cai, Hongfa Ding, and Shuyuan Lin. **LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale**. arXiv preprint [arXiv:2611.37105](https://arxiv.org/abs/2611.37105), 2026.
+
+```bibtex
+@misc{huang2026lineageforge,
+  title         = {LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale},
+  author        = {Yucheng Huang and Jinbo Wen and Jiawen Kang and Tenghui Huang and Ming Li and Chengjun Cai and Hongfa Ding and Shuyuan Lin},
+  year          = {2026},
+  eprint        = {2611.37105},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2611.37105}
+}
+```

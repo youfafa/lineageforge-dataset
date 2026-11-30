@@ -2,95 +2,86 @@
 
 ## Dataset
 
-This release provides **1,043 dataset records** constructed by LineageForge from vulnerabilities observed in real-world attacks. The records are organized into seven lineages, each derived from a selected real-world incident.
+The full LineageForge benchmark accompanies our arXiv preprint [*LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale*](https://arxiv.org/abs/2611.37105) (`arXiv:2611.37105`) and comprises **994 verified dataset records** (**907 Strong**, **60 Acceptable**, and **27 Weak**; **689** independent split groups) constructed from vulnerabilities observed in **8** real-world smart contract attacks (3 Strong-50 lineages and 5 Strong-150 lineages).
 
-**We will continue to update this dataset.**
+**Public release scope (2026-11-30):** We currently publicly release **5 lineages**—all three Strong-50 lineages (**GPU**, **MURE**, and **SorStaking**) and two Strong-150 lineages (**Legendary** and **ODOS**), totaling **495 verified records** (**456 Strong**, **30 Acceptable**, **9 Weak**; **393** independent split groups). The remaining three Strong-150 lineages (**BCBC**, **ByToken**, and **Carol**, totaling **499 records**) will be released in full upon paper acceptance.
 
-Each dataset record contains a **protected contract S1**, its corresponding **vulnerable contract S2**, executable **proof-of-concept (PoC) attacks**, and the execution environment. S2 is derived from S1 through targeted code changes. The corresponding PoCs execute equivalent attacker actions under relevant preconditions to check whether the intended exploit succeeds in S2 and is blocked in S1.
+Each dataset record contains a **protected contract S1**, its corresponding **vulnerable contract S2**, executable **proof-of-concept (PoC) attacks**, and the execution environment. Every record is distributed in a single unified format directly usable for both model training/evaluation and Foundry PoC replay: `s1/` and `s2/` are byte-identical to the target contracts executed in `poc/s1/` and `poc/s2/`.
 
-| Lineage | Directory identifier | Strong | Acceptable | Weak | Records |
-| --- | --- | ---: | ---: | ---: | ---: |
-| BCBC | `bsc_bcbc_setreward_reward_authority` | 150 | 23 | 8 | **181** |
-| ByToken | `bytoken_public_triggerautoburn_pool_reserve_shift` | 151 | 4 | 10 | **165** |
-| GPU | `gpu_self_transfer_balance_inflation` | 50 | 0 | 0 | **50** |
-| Legendary | `legendarymoneymonnft_ecrecover_zero_signature_bypass` | 151 | 17 | 15 | **183** |
-| MURE | `muredistribution_erc1271_arbitrary_signer_bypass` | 50 | 1 | 2 | **53** |
-| ODOS | `odos_isvalidsigimpl_erc6492_side_effect_call` | 298 | 30 | 16 | **344** |
-| SorStaking | `sorstaking_withdraw_reward_not_consumed` | 51 | 9 | 7 | **67** |
-| **Total** | **7 lineages** | **901** | **84** | **58** | **1,043** |
+| Lineage | Directory identifier | Tier | Strong | Acceptable | Weak | Records | Split groups | Release status |
+| :--- | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| **GPU** | `gpu_self_transfer_balance_inflation` | Strong-50 | 50 | 0 | 0 | **50** | 35 | Public |
+| **Legendary** | `legendarymoneymonnft_ecrecover_zero_signature_bypass` | Strong-150 | 154 | 10 | 0 | **164** | 128 | Public |
+| **MURE** | `muredistribution_erc1271_arbitrary_signer_bypass` | Strong-50 | 50 | 1 | 2 | **53** | 45 | Public |
+| **ODOS** | `odos_isvalidsigimpl_erc6492_side_effect_call` | Strong-150 | 151 | 10 | 0 | **161** | 133 | Public |
+| **SorStaking** | `sorstaking_withdraw_reward_not_consumed` | Strong-50 | 51 | 9 | 7 | **67** | 52 | Public |
+| *Public subtotal* | *5 lineages* | *3 Strong-50 + 2 Strong-150* | **456** | **30** | **9** | **495** | **393** | *Available now* |
+| **BCBC** | `bsc_bcbc_setreward_reward_authority` | Strong-150 | 150 | 23 | 8 | **181** | 57 | Upon acceptance |
+| **ByToken** | `bytoken_public_triggerautoburn_pool_reserve_shift` | Strong-150 | 151 | 4 | 10 | **165** | 107 | Upon acceptance |
+| **Carol** | `carolprotocol_sell_accounting_lag` | Strong-150 | 150 | 3 | 0 | **153** | 132 | Upon acceptance |
+| **Full dataset total** | **8 lineages** | **3 Strong-50 + 5 Strong-150** | **907** | **60** | **27** | **994** | **689** | *5 public / 3 held* |
 
-The paper reports **797 accepted dataset records** from the initial construction campaign (**767** in the initial standardized release). Following the **2026-11-16 to 2026-11-17** expansion and standardization campaign (resolving **27** multi-batch historical records across 16 BCBC and 11 GPU cases, expanding **BCBC** by 125 records to 150 Strong and **ByToken** by 113 records to 151 Strong, and replacing the initial **SorStaking** batch with a clean 67-record Strong-50 rerun containing 51 Strong), the complete release contains the **1,043 records** listed above. The [README](README.md) provides downloads, the directory layout, and a usage example.
+The [README](README.md) provides download links, the archive layout, a Foundry reproduction example, and incident references.
 
-### Archive checksums (SHA-256)
+### Public archive checksums (SHA-256)
 
-| Archive | Size (bytes) | SHA-256 |
-| --- | ---: | --- |
-| `BCBC.zip` | 4,948,554 | `8340459829ec8e8d67552c3d23a862f972e212e2bbc5ffb485c6c15d1ca91729` |
-| `ByToken.zip` | 5,900,939 | `3d5f3b285a167d98aef0668cf8cde8605e2d01f194cab7eb4cbbaea1eabb2bb6` |
-| `GPU.zip` | 883,287 | `a092ae8c2f34f5056bc6fb7248d39c848b3b9e8a9e0ce21fac78c7a7aedac47b` |
-| `Legendary.zip` | 12,049,481 | `c0cdc83978379f0c4db91b3a292d21bc57fc3d14803a231ded5cf39013de64b0` |
-| `MURE.zip` | 5,799,819 | `a4d25fe3d619894af1e063bfaca123b5607601a9c0718a3b494a665d787cfecb` |
-| `ODOS.zip` | 31,718,139 | `4fc3bc5ddd5857941385fe852922c4a0ad70265769dbb4607937292c670600fd` |
-| `SorStaking.zip` | 5,056,177 | `2c877547b5bcf3f33646b717f76178ca87fb3163e1a1005df531fa933c3bf4f6` |
+| Archive | Directory identifier | Pairs | Size (bytes) | SHA-256 |
+| :--- | :--- | ---: | ---: | :--- |
+| [`GPU.zip`](GPU.zip) | `gpu_self_transfer_balance_inflation` | 50 | 712,217 | `fc4a27932704bbeafd26a7becaa7cae21b97b0048378c27ebb6a9c9c2030a9de` |
+| [`Legendary.zip`](Legendary.zip) | `legendarymoneymonnft_ecrecover_zero_signature_bypass` | 164 | 6,778,111 | `03e3321dc332cc0f9692db96be626ad12b724d083f6b60f1e3201fa3841cd151` |
+| [`MURE.zip`](MURE.zip) | `muredistribution_erc1271_arbitrary_signer_bypass` | 53 | 4,903,069 | `76fa5e88eff9da69532e25334ca7b0f637809eac9df3cfface6ec60a9ad65d93` |
+| [`ODOS.zip`](ODOS.zip) | `odos_isvalidsigimpl_erc6492_side_effect_call` | 161 | 10,418,346 | `0c97558cdbf30e025cafc29d8979f6ab70c1d7f80f58aeb71c29beffeea9fb7b` |
+| [`SorStaking.zip`](SorStaking.zip) | `sorstaking_withdraw_reward_not_consumed` | 67 | 4,195,785 | `a9201517119cf1f500681b31dc59e0919d636f9ac7426537a8a185cc5a467068` |
 
 ## Source processing
 
-The source contracts come from the [Sourcify verified contract corpus](https://docs.sourcify.dev/docs/repository/download-dataset/). LineageForge identifies compatible contracts, constructs S1 and S2, and adapts the corresponding PoCs.
+The source contracts come from the [Sourcify verified contract corpus](https://docs.sourcify.dev/docs/repository/download-dataset/). LineageForge identifies compatible contracts, constructs S1 and S2, and adapts the corresponding PoCs. The [incident references](README.md#incident-references) list the verified source incident contracts and attack transactions for all eight lineages.
 
-The [incident references](README.md#incident-references) list the source incident contracts and attack transactions for all seven lineages.
+All released records are normalized under `unified_clean_v1` (`model_calls = 0`):
 
-The executable archive uses the `comments_only_v2` policy (`model_calls = 0`). Across **41,436** Solidity file instances, **890,605** ordinary and NatSpec comments are replaced with whitespace while preserving line breaks and character positions. Existing copyright and SPDX licence notices, **8,860** `@solidity` compiler directive comments (such as `memory-safe-assembly`), **281,902** string tokens, identifiers, conditions, and assertions are retained unchanged (`all_non_comment_tokens_equal = true`). Each case's `cleaning_report.json` records file-level digests and comment counts.
+- Ordinary and NatSpec comments are removed from Solidity files while preserving existing copyright/SPDX licence notices and `@solidity` compiler directive comments (such as `memory-safe-assembly`).
+- Line endings and formatting are canonically standardized identically across `s1/` and `s2/`, and every target source file in `s1/` and `s2/` is verified byte-identical to its counterpart in `poc/s1/` and `poc/s2/`.
+- Across the **5 publicly released lineages** (**495** records, **18,586** Solidity file instances), **238,932** ordinary comments were removed and **3,198** `@solidity` compiler directive comments were preserved verbatim. Each case's `cleaning_report.json` records file-level SHA-256 digests and preprocessing counts.
 
 ## PoC execution records
 
-The archive includes **2,086 recorded passing PoC executions** (`2,639` passed test occurrences, zero skipped or failed tests) across all **1,043** dataset records. Standardization regenerated **1,116** executions across **558** packages under `comments_only_v2` and retained **970** existing execution records from **485** byte-identical packages. Each PoC project (`poc/s1/` and `poc/s2/`) includes `result.json` and `forge.log`. The case's `manifest.json` records the Forge version, test path, and SHA-256 digests of all package files.
+Every publicly released record is backed by freshly executed passing Foundry runs on both sides: **990 passing PoC executions** (`1,787` passed test occurrences, zero skipped or failed tests) across the **495** public records (**1,988** passing executions and `3,565` passed test occurrences across the full **994**-record dataset).
 
-To reproduce a recorded execution, use the Forge version specified in `manifest.json` and retain the project's configuration and dependencies. Run the command stored in `result.json` or on the first line of `forge.log` from the corresponding `poc/s1/` or `poc/s2/` directory. Both test runs are expected to pass: the S2 test checks that the exploit succeeds, and the S1 test checks that it is blocked.
+Each PoC project (`poc/s1/` and `poc/s2/`) includes `result.json` and `forge.log`. The case's `manifest.json` records the Forge version (`forge 1.5.1-stable`), test path, replay recipe, and SHA-256 digests of all package files.
 
-## Labels and catalog
+To reproduce a recorded execution, install the Forge version specified in `manifest.json`, retain the project's configuration and dependencies, and run the command stored in `result.json` or on the first line of `forge.log` from `poc/s1/` and `poc/s2/`. Both test runs are expected to pass: the S2 test checks that the exploit succeeds, and the S1 test checks that it is blocked.
 
-The catalog records historical pipeline quality labels for **901 Strong**, **84 Acceptable**, and **58 Weak** records, corresponding to the directory names `strong_replay`, `acceptable_replay`, and `weak_replay`.
+## Labels, splitting metadata, and catalog
 
-[catalog.json](catalog.json) (`schema_version = incident_inspired_archive_catalog_v1`) contains one entry per dataset record, indexing its lineage, case ID, relative path, package SHA-256 digests, historical quality label, execution provenance (`fresh_v2_execution` or `byte_identical_reuse`), target licence declarations, and cleaning statistics. Benchmark qualification annotations partition the archive into `candidate_requires_semantic_review` (**900** unflagged Strong records), `conditional_supplemental_archive` (**136** unflagged Acceptable/Weak records), and `prior_audit_hold` (**7** records carrying a `prior_audit_flag`).
+The catalog records pipeline quality tiers corresponding to the directory names `strong_replay`, `acceptable_replay`, and `weak_replay`:
 
-## De-labeled model inputs
+- **Publicly released (5 lineages, 495 records):** **456 Strong**, **30 Acceptable**, **9 Weak**; **393** independent near-duplicate split groups; **1** record carrying a `prior_audit_flag` (`MURE/c_417426fcc0ce`).
+- **Full benchmark (8 lineages, 994 records):** **907 Strong**, **60 Acceptable**, **27 Weak**; **689** independent near-duplicate split groups; **2** records carrying a `prior_audit_flag`.
 
-Every lineage archive provides de-labeled target contract files for vulnerability detection and model training at `<lineage>/masked_inputs/` under the `rewrite_diagnostics_v2` policy, covering all **1,043** pairs (**2,086** target Solidity files).
-
-1. **Component-scoped diagnostic masking.** Using `components.json`, the transformation inspects bare `require(cond, "...")` and `revert("...")` statements inside verified rewritten components. Static string literals absent from the original S0 component snapshot are replaced with `"STR"`. All S0 strings, EIP-712 domain parameters, selectors, and non-diagnostic literals remain unchanged.
-2. **Comment-erasure whitespace normalization.** Trailing spaces left behind by fixed-width comment blanking are stripped and runs of consecutive blank lines are capped at one, verified to preserve 100% of Solidity code tokens.
-
-| Lineage | Pairs | Target files | Diagnostic-changed files | Replacements (`S1` / `S2`) | Whitespace-normalized files |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| BCBC | 181 | 362 | 0 | 0 (`0` / `0`) | 360 |
-| ByToken | 165 | 330 | 14 | 14 (`14` / `0`) | 328 |
-| GPU | 50 | 100 | 9 | 11 (`6` / `5`) | 98 |
-| Legendary | 183 | 366 | 202 | 327 (`244` / `83`) | 350 |
-| MURE | 53 | 106 | 2 | 2 (`1` / `1`) | 102 |
-| ODOS | 344 | 688 | 666 | 776 (`365` / `411`) | 670 |
-| SorStaking | 67 | 134 | 0 | 0 (`0` / `0`) | 130 |
-| **Total** | **1,043** | **2,086** | **893** | **1,130** (`630` / `500`) | **2,038** |
-
-Use `<lineage>/masked_inputs/` as model inputs and the original case projects for compilation and PoC execution. Each lineage's `masked_inputs/manifest.json` maps every masked file to its original source file and records SHA-256 digests, `target_label` (`0` for `S1`, `1` for `S2`), and exact replacement spans. The paper's ODOS training experiment uses **298 dataset records** from a separately frozen pool under the diagnostic-masking policy.
-
-## Token usage and cost
-
-The initial construction campaign primarily used **DeepSeek V4 Flash 0423 (April version)**, with additional DeepSeek V4 Pro calls. The **2026-11-16–17** expansion runs (BCBC Strong-150, ByToken Strong-150, and SorStaking Strong-50) used **DeepSeek (`deepseek-v4-flash`)**, with token and request counts aggregated from retained completed API traces and API cost reported from daily billing.
-
-| Metric | Initial campaign | Expansion (2026-11-16–17) | Cumulative total |
-| --- | ---: | ---: | ---: |
-| Tokens | 380,471,095 | 43,768,290 | **424,239,385** |
-| API requests | 19,465 | 2,356 | **21,821** |
-| Reported API cost | ¥239.82 CNY | ¥64.73 CNY | **¥304.55 CNY** |
-
-Expansion breakdown:
-- **By lineage (retained completed API traces)**: BCBC Strong-150 (`14,368,896` tokens, `942` requests), ByToken Strong-150 (`16,421,506` tokens, `838` requests), and SorStaking Strong-50 (`12,977,888` tokens, `576` requests).
-- **By billing date**: `2026-11-16` (**¥26.05 CNY**) and `2026-11-17` (**¥38.68 CNY**), totaling **¥64.73 CNY**.
-
-We will update these usage and cost figures alongside future dataset updates.
+[catalog.json](catalog.json) (`schema_version = incident_inspired_archive_catalog_v2`, `dataset_content_policy = unified_clean_v1`) indexes each record's lineage, `case_id`, relative `path`, package SHA-256 digests, quality label, target licence declarations, `license_category`, `edit_symmetry_class`, `abs_token_delta`, and near-duplicate grouping metadata (`split_group_id` and `near_duplicate_cluster_size`, computed via 8-token shingle Jaccard >= 0.70) for leakage-safe train/validation/test splitting.
 
 ## File metadata and licensing
 
-**S0** denotes the source contract used for construction. The `components.json` file stores original source component snapshots alongside the corresponding code in S1 and S2. The `manifest.json` file records the files and execution configuration of each dataset record, and `cleaning_report.json` documents comment processing.
+**S0** denotes the original source contract used for construction. Each record includes:
 
-Existing copyright and licence notices are retained in the distributed source files. Licence declarations for the target source files are indexed in [catalog.json](catalog.json) (`95` records have target files without an explicit SPDX licence identifier, and `88` records include `UNLICENSED` declarations).
+- `components.json`: rewritten component spans and original S0 component snapshots alongside `s1/` and `s2/`.
+- `manifest.json`: file inventory with SHA-256 digests, test paths, and Foundry replay recipes.
+- `cleaning_report.json`: per-file preprocessing digests and comment statistics.
+
+Existing copyright and licence notices are retained in the distributed source files. Licence declarations for target source files are indexed in [catalog.json](catalog.json) (within the 5 publicly released lineages: **36** records have target files without an explicit SPDX licence identifier, and **51** records declare `UNLICENSED`).
+
+## Citation
+
+If you use this dataset, please cite our arXiv preprint ([arXiv:2611.37105](https://arxiv.org/abs/2611.37105)):
+
+```bibtex
+@misc{huang2026lineageforge,
+  title         = {LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale},
+  author        = {Yucheng Huang and Jinbo Wen and Jiawen Kang and Tenghui Huang and Ming Li and Chengjun Cai and Hongfa Ding and Shuyuan Lin},
+  year          = {2026},
+  eprint        = {2611.37105},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  url           = {https://arxiv.org/abs/2611.37105}
+}
+```
