@@ -1,8 +1,13 @@
 # LineageForge Dataset
 
-> Smart contract vulnerability pairs derived from real-world attacks, with directly usable protected (`S1`) and vulnerable (`S2`) contracts, executable Foundry PoCs, and self-contained execution environments.
+[![arXiv](https://img.shields.io/badge/arXiv-2611.37105-b31b1b.svg)](https://arxiv.org/abs/2611.37105)
+[![Public Pairs](https://img.shields.io/badge/Public%20Pairs-495%20%2F%20994-blue.svg)](#downloads)
+[![Foundry PoCs](https://img.shields.io/badge/Foundry%20PoCs-100%25%20Passing-brightgreen.svg)](#getting-started)
+[![Language](https://img.shields.io/badge/Contracts-Solidity%20%28EVM%29-363636.svg)](#archive-layout)
 
-[Overview](#overview) · [Downloads](#downloads) · [Archive layout](#archive-layout) · [Getting started](#getting-started) · [Incident references](#incident-references) · [Citation](#citation) · [Paper (arXiv:2611.37105)](https://arxiv.org/abs/2611.37105) · [Dataset card](DATASET_CARD.md) · [Catalog](catalog.json)
+> **Verifiable Solidity smart contract vulnerability dataset and benchmark** derived from real-world DeFi attacks, with paired protected (`S1`) and vulnerable (`S2`) multi-file contracts, executable Foundry PoCs, and self-contained execution environments for vulnerability detection, auditing, and LLM training/evaluation.
+
+[Overview](#overview) · [Key features](#key-features--use-cases) · [Downloads](#downloads) · [Archive layout](#archive-layout) · [Getting started](#getting-started) · [Incident references](#incident-references) · [Citation](#citation) · [Paper (arXiv:2611.37105)](https://arxiv.org/abs/2611.37105) · [Dataset card](DATASET_CARD.md) · [Catalog](catalog.json)
 
 | Scope | Dataset records | Quality breakdown (Strong / Acceptable / Weak) | Independent split groups | Lineages | Passing PoC executions |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -21,6 +26,14 @@ Each dataset record contains a **protected contract S1**, its corresponding **vu
 | :--- | :--- | :--- |
 | **S1 — Protected contract** | Provides protection against the selected vulnerability | The intended exploit is blocked |
 | **S2 — Vulnerable contract** | Derived from S1 through targeted code changes | The intended exploit succeeds |
+
+### Key features & use cases
+
+- **Real-world DeFi incident lineages:** Derived from 8 verified on-chain exploits across Ethereum, BSC, and Base (`GPU`, `Legendary`, `MURE`, `ODOS`, `SorStaking`, `BCBC`, `ByToken`, and `Carol`), transplanted onto real Sourcify-verified multi-file Solidity projects.
+- **Paired protected (`S1`) vs. vulnerable (`S2`) contracts:** Targeted minimal diffs isolate the underlying vulnerability mechanism while keeping surrounding contract structure intact, enabling controlled evaluation and contrastive learning.
+- **100% execution-verified with Foundry PoCs:** Every pair ships with self-contained `poc/s1/` and `poc/s2/` Foundry projects backed by freshly executed passing `forge test` runs (`990` passing runs across the `495` public pairs; `1,988` across the full `994`-pair benchmark).
+- **Single directly trainable & executable format:** `s1/` and `s2/` are canonically formatted Solidity sources byte-identical to `poc/s1/` and `poc/s2/`, paired with `split_group_id` near-duplicate cluster labels in [catalog.json](catalog.json) for leakage-safe train/validation/test splitting.
+- **Supported research tasks:** Smart contract vulnerability detection, LLM security auditing and agent evaluation, automated exploit/PoC generation, vulnerability localization, and supervised or contrastive model fine-tuning.
 
 ### How the records are constructed
 

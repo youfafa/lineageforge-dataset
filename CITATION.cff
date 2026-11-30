@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+type: dataset
+title: "LineageForge Dataset: Verifiable Smart Contract Vulnerability Dataset with Executable Foundry PoCs"
+message: "If you use the LineageForge dataset in your research, please cite our arXiv preprint."
+date-released: "2026-11-30"
+repository-code: "https://github.com/youfafa/lineageforge-dataset"
+url: "https://github.com/youfafa/lineageforge-dataset"
+keywords:
+  - smart-contracts
+  - smart-contract-security
+  - solidity
+  - vulnerability-dataset
+  - vulnerability-detection
+  - benchmark
+  - foundry
+  - defi-security
+  - web3-security
+  - ethereum
+  - poc
+  - llm
+authors:
+  - family-names: "Huang"
+    given-names: "Yucheng"
+  - family-names: "Wen"
+    given-names: "Jinbo"
+  - family-names: "Kang"
+    given-names: "Jiawen"
+  - family-names: "Huang"
+    given-names: "Tenghui"
+  - family-names: "Li"
+    given-names: "Ming"
+  - family-names: "Cai"
+    given-names: "Chengjun"
+  - family-names: "Ding"
+    given-names: "Hongfa"
+  - family-names: "Lin"
+    given-names: "Shuyuan"
+preferred-citation:
+  type: article
+  title: "LineageForge: Large Language Model for Constructing Verifiable Smart Contract Vulnerability Datasets at Scale"
+  authors:
+    - family-names: "Huang"
+      given-names: "Yucheng"
+    - family-names: "Wen"
+      given-names: "Jinbo"
+    - family-names: "Kang"
+      given-names: "Jiawen"
+    - family-names: "Huang"
+      given-names: "Tenghui"
+    - family-names: "Li"
+      given-names: "Ming"
+    - family-names: "Cai"
+      given-names: "Chengjun"
+    - family-names: "Ding"
+      given-names: "Hongfa"
+    - family-names: "Lin"
+      given-names: "Shuyuan"
+  year: 2026
+  journal: "arXiv preprint arXiv:2611.37105"
+  url: "https://arxiv.org/abs/2611.37105"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.37105"
