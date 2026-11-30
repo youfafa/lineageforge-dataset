@@ -34,11 +34,11 @@ Each ZIP archive contains one complete lineage with its directly usable `s1/` an
 
 | Lineage | Tier | Selected vulnerability | Strong | Acceptable | Weak | Records | Split groups | Release status | Size | Archive |
 | :--- | :---: | :--- | ---: | ---: | ---: | ---: | ---: | :--- | ---: | :--- |
-| **GPU** | Strong-50 | Balance inflation through self-transfer | 50 | 0 | 0 | **50** | 35 | Public | 0.68 MiB | [GPU.zip](GPU.zip) |
-| **Legendary** | Strong-150 | Signature bypass through zero-address recovery | 154 | 10 | 0 | **164** | 128 | Public | 6.46 MiB | [Legendary.zip](Legendary.zip) |
-| **MURE** | Strong-50 | Signature validation with an attacker-selected signer | 50 | 1 | 2 | **53** | 45 | Public | 4.68 MiB | [MURE.zip](MURE.zip) |
-| **ODOS** | Strong-150 | Side-effecting calls during signature validation | 151 | 10 | 0 | **161** | 133 | Public | 9.94 MiB | [ODOS.zip](ODOS.zip) |
-| **SorStaking** | Strong-50 | Repeated withdrawal of rewards that remain claimable | 51 | 9 | 7 | **67** | 52 | Public | 4.00 MiB | [SorStaking.zip](SorStaking.zip) |
+| **GPU** | Strong-50 | Balance inflation through self-transfer | 50 | 0 | 0 | **50** | 35 | Public | 0.68 MiB | [GPU.zip](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/GPU.zip) |
+| **Legendary** | Strong-150 | Signature bypass through zero-address recovery | 154 | 10 | 0 | **164** | 128 | Public | 6.46 MiB | [Legendary.zip](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/Legendary.zip) |
+| **MURE** | Strong-50 | Signature validation with an attacker-selected signer | 50 | 1 | 2 | **53** | 45 | Public | 4.68 MiB | [MURE.zip](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/MURE.zip) |
+| **ODOS** | Strong-150 | Side-effecting calls during signature validation | 151 | 10 | 0 | **161** | 133 | Public | 9.94 MiB | [ODOS.zip](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/ODOS.zip) |
+| **SorStaking** | Strong-50 | Repeated withdrawal of rewards that remain claimable | 51 | 9 | 7 | **67** | 52 | Public | 4.00 MiB | [SorStaking.zip](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/SorStaking.zip) |
 | *Public subtotal* | *5 lineages* | *3 Strong-50 + 2 Strong-150* | **456** | **30** | **9** | **495** | **393** | *Available now* | **25.76 MiB** | |
 | **BCBC** | Strong-150 | Missing authorization for token minting or reward operations | 150 | 23 | 8 | **181** | 57 | Upon acceptance | — | *Pending paper acceptance* |
 | **ByToken** | Strong-150 | Unauthorized token burning or reserve maintenance | 151 | 4 | 10 | **165** | 107 | Upon acceptance | — | *Pending paper acceptance* |

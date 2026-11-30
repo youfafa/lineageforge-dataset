@@ -27,11 +27,11 @@ The [README](README.md) provides download links, the archive layout, a Foundry r
 
 | Archive | Directory identifier | Pairs | Size (bytes) | SHA-256 |
 | :--- | :--- | ---: | ---: | :--- |
-| [`GPU.zip`](GPU.zip) | `gpu_self_transfer_balance_inflation` | 50 | 712,217 | `fc4a27932704bbeafd26a7becaa7cae21b97b0048378c27ebb6a9c9c2030a9de` |
-| [`Legendary.zip`](Legendary.zip) | `legendarymoneymonnft_ecrecover_zero_signature_bypass` | 164 | 6,778,111 | `03e3321dc332cc0f9692db96be626ad12b724d083f6b60f1e3201fa3841cd151` |
-| [`MURE.zip`](MURE.zip) | `muredistribution_erc1271_arbitrary_signer_bypass` | 53 | 4,903,069 | `76fa5e88eff9da69532e25334ca7b0f637809eac9df3cfface6ec60a9ad65d93` |
-| [`ODOS.zip`](ODOS.zip) | `odos_isvalidsigimpl_erc6492_side_effect_call` | 161 | 10,418,346 | `0c97558cdbf30e025cafc29d8979f6ab70c1d7f80f58aeb71c29beffeea9fb7b` |
-| [`SorStaking.zip`](SorStaking.zip) | `sorstaking_withdraw_reward_not_consumed` | 67 | 4,195,785 | `a9201517119cf1f500681b31dc59e0919d636f9ac7426537a8a185cc5a467068` |
+| [`GPU.zip`](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/GPU.zip) | `gpu_self_transfer_balance_inflation` | 50 | 712,217 | `fc4a27932704bbeafd26a7becaa7cae21b97b0048378c27ebb6a9c9c2030a9de` |
+| [`Legendary.zip`](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/Legendary.zip) | `legendarymoneymonnft_ecrecover_zero_signature_bypass` | 164 | 6,778,111 | `03e3321dc332cc0f9692db96be626ad12b724d083f6b60f1e3201fa3841cd151` |
+| [`MURE.zip`](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/MURE.zip) | `muredistribution_erc1271_arbitrary_signer_bypass` | 53 | 4,903,069 | `76fa5e88eff9da69532e25334ca7b0f637809eac9df3cfface6ec60a9ad65d93` |
+| [`ODOS.zip`](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/ODOS.zip) | `odos_isvalidsigimpl_erc6492_side_effect_call` | 161 | 10,418,346 | `0c97558cdbf30e025cafc29d8979f6ab70c1d7f80f58aeb71c29beffeea9fb7b` |
+| [`SorStaking.zip`](https://github.com/youfafa/lineageforge-dataset/releases/latest/download/SorStaking.zip) | `sorstaking_withdraw_reward_not_consumed` | 67 | 4,195,785 | `a9201517119cf1f500681b31dc59e0919d636f9ac7426537a8a185cc5a467068` |
 
 ## Source processing
 
