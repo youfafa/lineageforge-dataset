@@ -1,6 +1,7 @@
 # LineageForge Dataset
 
 [![arXiv](https://img.shields.io/badge/arXiv-2611.37105-b31b1b.svg)](https://arxiv.org/abs/2611.37105)
+[![Hugging Face Dataset](https://img.shields.io/badge/Hugging%20Face-Yuceee%2FLineageForge-ffd21e.svg)](https://huggingface.co/datasets/Yuceee/LineageForge)
 [![Public Pairs](https://img.shields.io/badge/Public%20Pairs-495%20%2F%20994-blue.svg)](#downloads)
 [![Foundry PoCs](https://img.shields.io/badge/Foundry%20PoCs-100%25%20Passing-brightgreen.svg)](#getting-started)
 [![Language](https://img.shields.io/badge/Contracts-Solidity%20%28EVM%29-363636.svg)](#archive-layout)
