@@ -16,7 +16,7 @@
 | **Publicly released now (v2.0)** | **617** | **617 / 0 / 0** (`100%` Strong) | **470** | **8** | **1,234** | **2,510** | — |
 | **Full constructed benchmark (v2.0)** | **1,638** | **1,638 / 0 / 0** (`100%` Strong) | **1,310** | **8** | **3,276** | **7,054** | **1,700** (`maxC = 1`) |
 
-**Release & continuous update policy:** LineageForge is an actively maintained, continuously expanding benchmark covering real-world EVM vulnerability classes—**not limited to the 8 lineages listed below**. In **v2.0 (Strong-200)**, we publicly release **3 orthogonal Strong-200 lineages**—**GPU** (`205` pairs, state-cache balance inflation), **Legendary** (`202` pairs, `ecrecover` zero-address signature bypass), and **BCBC** (`210` pairs, missing privileged authorization guard)—totaling **617 strictly verified `Strong` pairs** (**470** independent source families, **1,234** passing Foundry PoC executions, **0** Acceptable/Weak records). Upon paper acceptance, we will publicly release the remaining **5 Strong-200 lineages** (**BitBay**, **Carol**, **MURE**, **Odos**, and **SorStaking**, totaling **1,021** additional `Strong` pairs), the **1,700-contract zero-overlap compiled background negative pool**, and newly constructed incident lineages.
+**Release & continuous update policy:** LineageForge is an actively maintained, continuously expanding benchmark covering real-world EVM vulnerability classes—**not limited to the 8 lineages listed below**. In **v2.0 (Strong-200)**, we publicly release **3 orthogonal Strong-200 lineages**—**GPU** (`205` pairs, state-cache balance inflation), **Legendary** (`202` pairs, `ecrecover` zero-address signature bypass), and **BCBC** (`210` pairs, missing privileged authorization guard)—totaling **617 strictly verified `Strong` pairs** (**470** independent source families, **1,234** passing Foundry PoC executions, **0** Acceptable/Weak records). Upon paper acceptance, we will publicly release the remaining **5 Strong-200 lineages** (**BitBay**, **Carol**, **MURE**, **Odos**, and **SorStaking**, totaling **1,021** additional `Strong` pairs), the **1,700-contract zero-overlap compiled background negative pool**, and newly constructed incident lineages. **For early access to the full dataset prior to paper acceptance, please contact [seasonqiu.nn@gmail.com](mailto:seasonqiu.nn@gmail.com).**
 
 ---
 
@@ -144,6 +144,8 @@ Each ZIP archive contains one complete **Strong-200** lineage with its directly 
 | **Additional lineages** | *New real-world EVM exploits under active construction* | — | — | — | — | Continuous updates |
 | **Full v2.0 total** | **8 orthogonal Strong-200 lineages + 1,700 negatives** | **1,638** | **1,310** | **8** | **34–40 groups (`<=15%`)** | *All public upon acceptance* |
 
+> **Early access to the full benchmark:** If you would like to use the complete 8-lineage dataset (`1,638` Strong pairs + `1,700` clean background negatives) before paper acceptance, please email **[seasonqiu.nn@gmail.com](mailto:seasonqiu.nn@gmail.com)**.
+>
 > **Supported research tasks:** Smart contract vulnerability detection, continual / zero-shot vulnerability learning, LLM security auditing and agent evaluation, automated Foundry exploit/PoC generation, vulnerability localization, and counterfactual / contrastive fine-tuning.
 
 ---
