@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 type: dataset
-title: "LineageForge Dataset: Verifiable Smart Contract Vulnerability Dataset with Executable Foundry PoCs"
+title: "LineageForge Dataset: Execution-Verified Counterfactual Smart Contract Vulnerability Benchmark with Foundry PoCs"
 message: "If you use the LineageForge dataset in your research, please cite our arXiv preprint."
-date-released: "2026-11-30"
+version: "2.0.0"
+date-released: "2026-12-15"
 repository-code: "https://github.com/youfafa/lineageforge-dataset"
 url: "https://github.com/youfafa/lineageforge-dataset"
 keywords:
@@ -11,6 +12,7 @@ keywords:
   - solidity
   - vulnerability-dataset
   - vulnerability-detection
+  - counterfactual-benchmark
   - benchmark
   - foundry
   - defi-security
